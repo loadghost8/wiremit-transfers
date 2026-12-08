@@ -364,12 +364,13 @@ The test suite covers:
 - Health endpoint.
 - Successful transfer creation.
 - Transfer amount validation.
-- Recipient ownership validation.
+- Recipient ownership validation, including cross-customer recipient rejection.
+- Invalid fractional customer ID rejection.
 - Transfer cancellation.
 - Transfer not found.
 - Fee calculation for different amounts.
 
-The project currently includes 11 automated tests.
+The project currently includes 12 automated tests.
 
 ## 11. Continuous Integration
 
@@ -447,8 +448,8 @@ https://github.com/loadghost8/wiremit-transfers
 
 ---
 
-**Project:** Wiremit Transfer Service  
-**Assessment:** Graduate Trainee Engineering Practical  
-**Language:** Python  
-**Framework:** Flask  
+**Project:** Wiremit Transfer Service
+**Assessment:** Graduate Trainee Engineering Practical
+**Language:** Python
+**Framework:** Flask
 **Database:** SQLite
