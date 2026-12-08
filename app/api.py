@@ -82,11 +82,23 @@ def create_transfer():
         }), 400
 
     try:
+        # IDs must be whole numbers. Do not silently turn 1.5 into ID 1.
         if isinstance(customer_id, bool) or isinstance(recipient_id, bool):
             raise ValueError
 
-        customer_id = int(customer_id)
-        recipient_id = int(recipient_id)
+        customer_id_decimal = Decimal(str(customer_id))
+        recipient_id_decimal = Decimal(str(recipient_id))
+
+        if (
+            not customer_id_decimal.is_finite()
+            or not recipient_id_decimal.is_finite()
+            or customer_id_decimal != customer_id_decimal.to_integral_value()
+            or recipient_id_decimal != recipient_id_decimal.to_integral_value()
+        ):
+            raise ValueError
+
+        customer_id = int(customer_id_decimal)
+        recipient_id = int(recipient_id_decimal)
 
         amount = Decimal(str(amount_value))
 
