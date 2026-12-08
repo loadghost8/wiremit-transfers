@@ -1,11 +1,16 @@
+﻿from pathlib import Path
+
 from app.database import get_connection, DATABASE_PATH
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 
 def initialise_database():
     connection = get_connection()
     try:
-        schema_path = DATABASE_PATH.parent / "database" / "schema.sql"
-        sample_path = DATABASE_PATH.parent / "database" / "sample_data.sql"
+        schema_path = PROJECT_ROOT / "database" / "schema.sql"
+        sample_path = PROJECT_ROOT / "database" / "sample_data.sql"
 
         connection.executescript(schema_path.read_text(encoding="utf-8"))
         connection.executescript(sample_path.read_text(encoding="utf-8"))
