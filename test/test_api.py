@@ -35,6 +35,19 @@ def client(tmp_path, monkeypatch):
         (1, "Test Recipient", "recipient@example.com")
     )
 
+    connection.execute(
+        "INSERT INTO customers (name, email) VALUES (?, ?)",
+        ("Other Customer", "other@example.com")
+    )
+
+    connection.execute(
+        """
+        INSERT INTO recipients (customer_id, name, email)
+        VALUES (?, ?, ?)
+        """,
+        (2, "Other Recipient", "other-recipient@example.com")
+    )
+
     connection.commit()
     connection.close()
 
@@ -97,7 +110,20 @@ def test_reject_recipient_belonging_to_another_customer(client):
         "/transfers",
         json={
             "customerId": 1,
-            "recipientId": 999,
+            "recipientId": 2,
+            "amount": 100
+        }
+    )
+
+    assert response.status_code == 400
+
+
+def test_reject_fractional_customer_id(client):
+    response = client.post(
+        "/transfers",
+        json={
+            "customerId": 1.5,
+            "recipientId": 1,
             "amount": 100
         }
     )
